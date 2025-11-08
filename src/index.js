@@ -1,13 +1,12 @@
-import { logger, logWithReq } from './logger.js';
+import { logger } from './logger.js';
 import { fetchUser } from './http/client.js';
 import { syncSubscription } from './workers/subscriptionSync.js';
 
 async function main() {
-  const reqId = 'req-123';
-  logWithReq(reqId, 'start');
-  await fetchUser('u1', reqId);
-  await syncSubscription('sub-1', { dedupe: { seen: new Set() } });
-  logWithReq(reqId, 'done');
+  console.log('start'); // BAD: no reqId
+  await fetchUser('u1'); // BAD: not passing reqId
+  await syncSubscription('sub-2'); // BAD: no idempotency data
+  console.log('done'); // BAD: no reqId
 }
 
 main().catch(e => logger.error({ err: e }, 'failed'));
