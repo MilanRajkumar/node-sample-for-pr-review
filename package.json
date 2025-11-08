@@ -1,0 +1,12 @@
+{
+  "name": "sample-node-pr",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "start": "node src/index.js"
+  },
+  "dependencies": {
+    "got": "^14.4.0",
+    "pino": "^9.0.0"
+  }
+}
